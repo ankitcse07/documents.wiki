@@ -11,6 +11,7 @@ A shell that supports job control must decide which process group or job should 
 Other process groups running under the shell which don't have access to terminal represents background process group. Any attempt to read/write the terminal by _background process group_ would result in sending signals SIGTTIN/SIGTTOU by terminal driver. 
 
 One can determine foreground process group(tgpid) and process group(gpid) of a process via following ps command
-  ps -p <process pid> -o tgpid,gpid
+
+  ps -p <process pid> -o tpgid,gpid
 
 

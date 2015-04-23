@@ -6,8 +6,11 @@ A single command may run single or several processes. For e.g if command is invo
 
 Process group is identified by process group id.  Group id is the pid of the first process in group which also represents the group leader. Every time new command is invoked, processes created due to command becomes the child process of the shell. Direct descendant of shell becomes the group leader and further child process inherits the process group of the parent process(direct descendant of shell). 
 
-A shell that supports job control must decide which process group or job should control the terminal. Otherwise there might be multiple jobs trying to read the terminal and would result in confusion which job should receive the user input. To prevent this shell must cooperate the terminal driver protocol. The tty device driver incorporates the notion of foreground process group. The shell gives unlimited access to the terminal to foreground process group. Foreground process group is also sent signals like SIGINT, SIGTSTP, SIGQUIT on keyboard inputs. 
+A shell that supports job control must decide which process group or job should control the terminal. Otherwise there might be multiple jobs trying to read the terminal and would result in confusion which job should receive the user input. To prevent this shell must cooperate the terminal driver protocol. The tty device driver incorporates the notion of _foreground process group_. The shell gives unlimited access to the terminal to foreground process group. Foreground process group is also sent signals like SIGINT, SIGTSTP, SIGQUIT on keyboard inputs. 
 
-Other process groups running under the shell which don't have access to terminal represents background process group. Any attempt to read/write the terminal by background process group would result in sending signals SIGTTIN/SIGTTOU by terminal driver. 
+Other process groups running under the shell which don't have access to terminal represents background process group. Any attempt to read/write the terminal by _background process group_ would result in sending signals SIGTTIN/SIGTTOU by terminal driver. 
+
+One can determine foreground process group(tgpid) and process group(gpid) of a process via following ps command
+  ps -p <process pid> -o tgpid,gpid
 
 

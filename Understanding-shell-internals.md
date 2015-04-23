@@ -1,0 +1,1 @@
+Shell provides user interface to invoke unix commands, internal commands of shell or any executable present accessible on file-system. Shell implements job control protocol. Fundamental purpose of an interactive shell is to read commands and create processes to execute the programs specified by the commands  

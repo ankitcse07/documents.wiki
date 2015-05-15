@@ -15,6 +15,6 @@ Commit changes in staged area. This will only commit files which have been stage
 * **git commit -a**  
 Git automatically stage all tracked file having changes before doing the commit. So explicit add command is not needed for all tracked files having changes. Untracked files still needs to be added to staging area.
 
-###rm command
-* **git rm <file name or reg expression>
+###rm command  
+* **git rm <file name or reg expression>  
 Removes the file from the working area, stages the file removal. On next commit, file(s) will no longer be tracked by git. In case file has been modified and staged and then rm command is invoked, git will error saying file already added to index, add **-f option to stage the removal. 

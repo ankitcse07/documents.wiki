@@ -48,6 +48,10 @@ Let you search for keywords in commit messages
   Above command will print SHA-1 checksum and subject for all commits between the dates specified
 ![Git log example](https://github.com/ankitcse07/documents/blob/master/doc_images/gitlog.JPG)
 
-###Undoing things
+###Amending last commit  
 * **git commit --amend**  
 In case you commit too early, forgot some file to be added, or mess your commit message, you can amend the last commit by above command. This command will alter last commit with respective files or message. If you run log command, you can see that last commit has been **replaced** by amended one. You end up with a single commit – the second commit replaces the results of the first.
+
+###Unstaging a Staged file
+* **git reset HEAD \<filename\>**  
+Above command will unstage the staged file and put it into unstaged modified category. Note that contents of modified file will not be affected, only it would be removed from staged area 

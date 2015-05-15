@@ -38,3 +38,7 @@ Bunch of options are provided for log command. Please refer to git manual for mo
 Restrict printing information in last 2 commits  
 * **git log --since=2.weeks**
 Prints information for commits in last 2 weeks. Timing options can be very useful, this also accepts the --until option, you can also specify a particular date too  
+* **git log --author="author name"**  
+Lets you search for commits done by specific author
+* **git log --grep="keywords"**  
+Let you search for keywords in commit messages 

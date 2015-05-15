@@ -25,6 +25,6 @@ Only difference from above command is this doesn't removes the file(s) from work
   Above rm all the files ending with ~. Note the backslash(\). This is necessary because Git does its own filename expansion in addition to your shell’s filename expansion.  
 
 ###mv command
-* **git mv <original name> <new name>**  
+* **git mv \<original name\> \<new name\>**  
 Above command will rename the tracked file in git to new filename. 
 

@@ -50,4 +50,4 @@ Let you search for keywords in commit messages
 
 ###Undoing things
 * **git commit --amend**  
-In case you commit too early, forgot some file to be added, or mess your commit message, you can amend the last commit by above command. This command will alter last commit with respective files or message. If you run log command, you can see that last commit has been **replaced** by amended one without any reference of last commit
+In case you commit too early, forgot some file to be added, or mess your commit message, you can amend the last commit by above command. This command will alter last commit with respective files or message. If you run log command, you can see that last commit has been **replaced** by amended one. You end up with a single commit – the second commit replaces the results of the first.

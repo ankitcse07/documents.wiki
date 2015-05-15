@@ -13,4 +13,4 @@ no output.
 * **git commit**  
 Commit changes in staged area. This will only commit files which have been staged via add command
 * **git commit -a**  
-Commit all changes in tracked files without needing to stage the tracked files. So explicit add command is not needed for all tracked files. Untracked files still needs to be added to staging area
+Git automatically stage all tracked file having changes before doing the commit. So explicit add command is not needed for all tracked files having changes. Untracked files still needs to be added to staging area.

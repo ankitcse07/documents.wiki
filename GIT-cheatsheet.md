@@ -21,6 +21,6 @@ Removes the file from the working area, stages the file removal. On next commit,
 * **git rm --cached \<file name or regex\>**  
 Only difference from above command is this doesn't removes the file(s) from working directory
 
-* e.g % git rm \*~
+ % **git rm \*~**  
   Above rm all the files ending with ~. Note the backslash(\). This is necessary because Git does its own filename expansion in addition to your shell’s filename expansion.  
 

@@ -34,3 +34,7 @@ Prints commits made in repo in reverse chronological order providing info for SH
 * **git log -p** 
 Prints difference introduced in each commit apart from information printed in above command  
 Bunch of options are provided for log command. Please refer to git manual for more information  
+* **git log -p -2**  
+Restrict printing information in last 2 commits  
+* **git log --since=2.weeks**
+Prints information for commits in last 2 weeks. Timing options can be very useful, this also accepts the --until option, you can also specify a particular date too  

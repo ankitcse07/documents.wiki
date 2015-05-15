@@ -44,5 +44,5 @@ Lets you search for commits done by specific author
 Let you search for keywords in commit messages 
 * **git log -S\<string\>**  
 -S option lets takes string and lists only those commits which resulted in adding/deleting the string from the code. For e.g if you want to determine whether a particular function has been added/deleted from code, then this option can be very helpful  
-
-
+* % git log --pretty="%h - %s" --since="2008-10-01" --before="2015-11-06"  
+  Above command will print SHA-1 checksum and subject for all commits between the dates specified

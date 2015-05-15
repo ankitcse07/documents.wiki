@@ -20,3 +20,7 @@ Git automatically stage all tracked file having changes before doing the commit.
 Removes the file from the working area, stages the file removal. On next commit, file(s) will no longer be tracked by git. In case file has been modified and staged and then rm command is invoked, git will error saying file already added to index, add **-f** option to stage the removal.   
 * **git rm --cached \<file name or regex\>**  
 Only difference from above command is this doesn't removes the file(s) from working directory
+
+* e.g % git rm \*~
+  Above rm all the files ending with ~. Note the backslash(\). This is necessary because Git does its own filename expansion in addition to your shell’s filename expansion.  
+

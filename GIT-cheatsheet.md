@@ -1,4 +1,4 @@
-####Understanding diff command
+####diff command
 * **git diff**  
   Above shows differences not yet staged to commit, i.e command compares what is in your working directory to what is in your staging area  
 * **git diff --staged/--cached**  
@@ -9,8 +9,12 @@
 It’s important to note that **git diff** by itself doesn’t show all changes made since your last commit – only changes that are still unstaged. This can be confusing, because if you’ve staged all of your changes, git diff will give you
 no output.
 
-####Understanding commit command
+####commit command
 * **git commit**  
 Commit changes in staged area. This will only commit files which have been staged via add command
 * **git commit -a**  
 Git automatically stage all tracked file having changes before doing the commit. So explicit add command is not needed for all tracked files having changes. Untracked files still needs to be added to staging area.
+
+###rm command
+* **git rm <file name or reg expression>
+Removes the file from the working area, stages the file removal. On next commit, file(s) will no longer be tracked by git. In case file has been modified and staged and then rm command is invoked, git will error saying file already added to index, add **-f option to stage the removal. 

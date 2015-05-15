@@ -8,3 +8,9 @@
 
 It’s important to note that **git diff** by itself doesn’t show all changes made since your last commit – only changes that are still unstaged. This can be confusing, because if you’ve staged all of your changes, git diff will give you
 no output.
+
+####Understanding commit command
+* **git commit**  
+Commit changes in staged area. This will only commit files which have been staged via add command
+* **git commit -a**  
+Commit all changes in tracked files without needing to stage the tracked files. So explicit add command is not needed for all tracked files. Untracked files still needs to be added to staging area

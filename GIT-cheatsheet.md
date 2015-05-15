@@ -28,3 +28,9 @@ Only difference from above command is this doesn't removes the file(s) from work
 * **git mv \<original name\> \<new name\>**  
 Above command will rename the tracked file in git to new filename. 
 
+###log command
+* **git log**  
+Prints commits made in repo in reverse chronological order providing info for SHA-1 checksum, author's name, email, commit message, date written  
+* **git log -p** 
+Prints difference introduced in each commit apart from information printed in above command  
+Bunch of options are provided for log command. Please refer to git manual for more information  

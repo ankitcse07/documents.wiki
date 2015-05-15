@@ -55,3 +55,7 @@ In case you commit too early, forgot some file to be added, or mess your commit 
 ###Unstaging a Staged file
 * **git reset HEAD \<filename\>**  
 Above command will unstage the staged file and put it into unstaged modified category. Note that contents of modified file will not be affected, only it would be removed from staged area 
+
+###Unmodifying a modified file  
+* **git checkout -- \<filename\>**  
+You can only revert back changes in modified file which is unstaged. If it is staged file, first unstage it via reset command and invoked above command on unstaged file. This will revert back changes in the file specified and copy the last committed file from repository

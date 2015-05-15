@@ -1,1 +1,1 @@
-Welcome to the documents wiki!
+Welcome to the documents wiki!. This repository is collection of several wiki pages written over time spanning multiple topics as new things are learned by me. Its sort of self learning involving multiple technical areas which I found interesting

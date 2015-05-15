@@ -47,3 +47,7 @@ Let you search for keywords in commit messages
 * % git log --pretty="%h - %s" --since="2008-10-01" --before="2015-11-06"  
   Above command will print SHA-1 checksum and subject for all commits between the dates specified
 ![Git log example](https://github.com/ankitcse07/documents/blob/master/doc_images/gitlog.JPG)
+
+###Undoing things
+* **git commit --amend**  
+In case you commit too early, forgot some file to be added, or mess your commit message, you can amend the last commit by above command. This command will alter last commit with respective files or message. If you run log command, you can see that last commit has been **replaced** by amended one without any reference of last commit

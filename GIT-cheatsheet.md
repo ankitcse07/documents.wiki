@@ -65,3 +65,7 @@ You can only revert back changes in modified file which is unstaged. If it is st
 Above command list all the URLS that git has stored for the shortname to be used when reading and writing to that store 
 * **git remote add \<shortname\> \<remote repository url\>**  
 Above command will add shortname as alias name for remote repository url  
+* **git remote rename \<shortname\> \<new shortname\>**  
+Above can be used to rename shorname for remote urls  
+* **git remote rm \<shortname\>**  
+Use above command to delete the shortname  

@@ -59,3 +59,9 @@ Above command will unstage the staged file and put it into unstaged modified cat
 ###Unmodifying a modified file  
 * **git checkout -- \<filename\>**  
 You can only revert back changes in modified file which is unstaged. If it is staged file, first unstage it via reset command and invoked above command on unstaged file. This will revert back changes in the file specified and copy the last committed file from repository
+
+###remote command
+* **git remote -v**  
+Above command list all the URLS that git has stored for the shortname to be used when reading and writing to that store 
+* **git remote add \<shortname\> \<remote repository url\>**  
+Above command will add shortname as alias name for remote repository url  

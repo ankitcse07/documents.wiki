@@ -69,3 +69,7 @@ Above command will add shortname as alias name for remote repository url
 Above can be used to rename shorname for remote urls  
 * **git remote rm \<shortname\>**  
 Use above command to delete the shortname  
+
+###tag command
+* **git tag**  
+List all tags in the alphabetical order  

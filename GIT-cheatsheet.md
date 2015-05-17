@@ -75,4 +75,6 @@ Use above command to delete the shortname
 List all tags in the alphabetical order  
 * **git tag -l "regex expression"**  
 Above will search for tags matched by regex provided  
+* **git tag -a <tag name>**  
+Above will create a annotated tag with the tag name specified. Annotated tags store lots of information apart from checksum of last commit, like author name etc. 
 

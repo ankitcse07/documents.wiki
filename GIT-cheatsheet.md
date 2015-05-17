@@ -73,3 +73,6 @@ Use above command to delete the shortname
 ###tag command
 * **git tag**  
 List all tags in the alphabetical order  
+* **git tag -l "regex expression"**  
+Above will search for tags matched by regex provided  
+

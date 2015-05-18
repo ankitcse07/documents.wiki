@@ -78,6 +78,12 @@ Above will search for tags matched by regex provided
 * **git tag -a \<tag name\>**  
 Above will create a annotated tag with the tag name specified. Annotated tags store lots of information apart from checksum of last commit, like author name etc. Skipping -a will put the lightweight tag, just storing checksum information. Doing **git show <tag name>** will show which commit has been tagged by specified name. For annotated tags git show command will also show information on author which added the tag. This information is missing for lightweight tags. 
 * **git tag -a \<tag name\> <commit checksum>** 
-Above will put a tag on the commit specified by checksum. So one can add tags on the older commits 
+Above will put a tag on the commit specified by checksum. So one can add tags on the older commits
+* **git push origin --tags**  
+Above will push all the user tags to remote server, if they were not already there. By default **git push** doesn't push user tags to remote server. User has to explicitly do so. User can also push specific tag by mentioning tag name instead of --tags option
+
+###Checking out the tags  
+One can't really checkout the tags. If you want to put a version of your repository in your working directory that looks like a specific tag, you have to create a new branch at a specific tag with following command  
+**git checkout -b [branchname] [tagname]**  
 
 

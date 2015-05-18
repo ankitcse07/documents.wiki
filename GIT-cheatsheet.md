@@ -90,3 +90,9 @@ One can't really checkout the tags. If you want to put a version of your reposit
 User can create alias for different commands 
 **git config --global alias.unstage 'reset HEAD --'**  
 Above will create alias unstage to unstage files. Further user can use command **git unstage \<filename\>** to unstage any file. Git simply replaces the alias name with whatever command user has provided during configuration  
+
+###Branching
+* **git branch <branch name>**  
+Above will create new branch from the last commit as reference point. This will not switch current branch  
+* **git checkout <branch name>**  
+Above will switch the current branch to the name specified  

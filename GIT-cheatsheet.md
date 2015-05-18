@@ -89,4 +89,4 @@ One can't really checkout the tags. If you want to put a version of your reposit
 ###Creating alias for commands
 User can create alias for different commands 
 **git config --global alias.unstage 'reset HEAD --'**  
-Above will create alias unstage to unstage files. Further user can use command **git unstage \<filename\>** to unstage any file  
+Above will create alias unstage to unstage files. Further user can use command **git unstage \<filename\>** to unstage any file. Git simply replaces the alias name with whatever command user has provided during configuration  

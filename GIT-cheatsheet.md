@@ -86,4 +86,7 @@ Above will push all the user tags to remote server, if they were not already the
 One can't really checkout the tags. If you want to put a version of your repository in your working directory that looks like a specific tag, you have to create a new branch at a specific tag with following command  
 **git checkout -b [branchname] [tagname]**  
 
-
+###Creating alias for commands
+User can create alias for different commands 
+**git config --global alias.unstage 'reset HEAD --'**  
+Above will create alias unstage to unstage files. Further user can use command **git unstage \<filename\>** to unstage any file  

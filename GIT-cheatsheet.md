@@ -98,3 +98,5 @@ Above will create new branch from the last commit as reference point. This will 
 Above will switch the current branch to the name specified  
 * **git log --oneline --decorate --graph --all**  
 Above command will print the whole graph tree for all branches 
+
+![Git Branch graph](https://github.com/ankitcse07/documents/blob/master/doc_images/GitLogBranchGraph.JPG)

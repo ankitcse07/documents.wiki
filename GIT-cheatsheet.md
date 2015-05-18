@@ -92,9 +92,9 @@ User can create alias for different commands
 Above will create alias unstage to unstage files. Further user can use command **git unstage \<filename\>** to unstage any file. Git simply replaces the alias name with whatever command user has provided during configuration  
 
 ###Branching
-* **git branch <branch name>**  
+* **git branch \<branch name\>**  
 Above will create new branch from the last commit as reference point. This will not switch current branch  
-* **git checkout <branch name>**  
+* **git checkout \<branch name\>**  
 Above will switch the current branch to the name specified  
 * **git log --oneline --decorate --graph --all**  
 Above command will print the whole graph tree for all branches 

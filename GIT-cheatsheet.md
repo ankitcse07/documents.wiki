@@ -75,6 +75,9 @@ Use above command to delete the shortname
 List all tags in the alphabetical order  
 * **git tag -l "regex expression"**  
 Above will search for tags matched by regex provided  
-* **git tag -a <tag name>**  
-Above will create a annotated tag with the tag name specified. Annotated tags store lots of information apart from checksum of last commit, like author name etc. 
+* **git tag -a \<tag name\>**  
+Above will create a annotated tag with the tag name specified. Annotated tags store lots of information apart from checksum of last commit, like author name etc. Skipping -a will put the lightweight tag, just storing checksum information. Doing **git show <tag name>** will show which commit has been tagged by specified name. For annotated tags git show command will also show information on author which added the tag. This information is missing for lightweight tags. 
+* **git tag -a \<tag name\> <commit checksum>** 
+Above will put a tag on the commit specified by checksum. So one can add tags on the older commits 
+
 

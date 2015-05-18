@@ -96,9 +96,12 @@ Above will create alias unstage to unstage files. Further user can use command *
 Above will create new branch from the last commit as reference point. This will not switch current branch  
 * **git checkout \<branch name\>**  
 Above will switch the current branch to the name specified  
-* **git checkout -b \<branch name\>**
+* **git checkout -b \<branch name\>**  
 Above command is combination of first 2 commands 
 * **git log --oneline --decorate --graph --all**  
 Above command will print the whole graph tree for all branches 
 
 ![Git Branch graph](https://github.com/ankitcse07/documents/blob/master/doc_images/GitLogBranchGraph.JPG)
+
+* **git merge \<branch name\>** 
+Above will merge branch specified to the current branch to which head is pointing 

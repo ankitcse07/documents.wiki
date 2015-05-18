@@ -105,3 +105,5 @@ Above command will print the whole graph tree for all branches
 
 * **git merge \<branch name\>** 
 Above will merge branch specified to the current branch to which head is pointing 
+* **git branch -d \<branch name\>**  
+Delete the branch specified  

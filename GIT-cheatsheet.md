@@ -125,3 +125,13 @@ Above command is combination of fetch command followed by git merge. Git pull wi
 ###Delete Remote branch
 * **git push origin --delete serverfix**  
 Above command will delete the remote branch serverfix
+
+###Using Rebase to integrate changes from one branch to another  
+Consider for example, user wants to integrate changes from **experiment** branch to **master** branch. Following set of commands will do the same using re-basing:  
+**git checkout experiment**  
+**git rebase master**    
+Above two commands will take the change from current branch **experiment** and replay them over master, reset the current branch experiment to the same commit as the master and finally applying each change in turn 
+**git checkout master**  
+**git merge experiment**  
+Further last 2 commands, will simply fast-forward current HEAD pointer of master to experiment one.   
+Rebasing keeps the merge history intact. If you examine log of rebased branced, it would provide you a linear history. 

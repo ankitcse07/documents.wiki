@@ -117,3 +117,11 @@ Above will checkout a branch in local repository from remote server branch speci
 * **git branch -vv**  
 Above command will list what tracking branches you have set up. This will list local branches with more information like which remote branch is being associated to etc  
 ![Git Branch graph](https://github.com/ankitcse07/documents/blob/master/doc_images/GitBranchVV.JPG)
+
+###Pulling
+* **git pull** 
+Above command is combination of fetch command followed by git merge. Git pull will look up what server and branch your current branch is tracking, fetch from that server and then try to merge from that remote branch to your current branch 
+
+###Delete Remote branch
+* **git push origin --delete serverfix**  
+Above command will delete the remote branch serverfix

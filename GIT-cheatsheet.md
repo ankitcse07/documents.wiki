@@ -103,7 +103,7 @@ Above command will print the whole graph tree for all branches
 
 ![Git Branch graph](https://github.com/ankitcse07/documents/blob/master/doc_images/GitLogBranchGraph.JPG)
 
-* **git merge \<branch name\>** 
+* **git merge \<branch name\>**   
 Above will merge branch specified to the current branch to which head is pointing 
 * **git branch -d \<branch name\>**  
 Delete the branch specified  

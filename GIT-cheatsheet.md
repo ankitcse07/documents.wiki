@@ -111,3 +111,6 @@ Delete the branch specified
 ###Fetching
 * **git fetch \<remote name\>**  
 Above will fetch the data from remote server. This will only fetch data and doesn't automatically merge into local repository. i.e this will move the head of origin in local repository to updated data. In order to get the changes in local repository user has explicitly invoke **git merge origin/master** to get master branch remote changes in local master branch. git pull command automatically does both fetch + merge at the same time
+* **git checkout -b \<user defined-branch-name\> \<remote branch name\>**  
+Above will checkout a branch in local repository from remote server branch specified as second argument e.g
+   **git checkout -b v1.2 origin/1.2**  

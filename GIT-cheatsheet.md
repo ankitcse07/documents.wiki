@@ -107,3 +107,7 @@ Above command will print the whole graph tree for all branches
 Above will merge branch specified to the current branch to which head is pointing 
 * **git branch -d \<branch name\>**  
 Delete the branch specified  
+
+###Fetching
+* **git fetch \<remote name\>**  
+Above will fetch the data from remote server. This will only fetch data and doesn't automatically merge into local repository. i.e this will move the head of origin in local repository to updated data. In order to get the changes in local repository user has explicitly invoke **git merge origin/master** to get master branch remote changes in local master branch. git pull command automatically does both fetch + merge at the same time

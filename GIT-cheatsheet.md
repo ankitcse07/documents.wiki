@@ -114,3 +114,6 @@ Above will fetch the data from remote server. This will only fetch data and does
 * **git checkout -b \<user defined-branch-name\> \<remote branch name\>**  
 Above will checkout a branch in local repository from remote server branch specified as second argument e.g
    **git checkout -b v1.2 origin/1.2**  
+* **git branch -vv**  
+Above command will list what tracking branches you have set up. This will list local branches with more information like which remote branch is being associated to etc  
+![Git Branch graph](https://github.com/ankitcse07/documents/blob/master/doc_images/GitBranchVV.JPG)

@@ -135,3 +135,7 @@ Above two commands will take the change from current branch **experiment** and r
 **git merge experiment**  
 Further last 2 commands, will simply fast-forward current HEAD pointer of master to experiment one.   
 Rebasing keeps the merge history intact. If you examine log of rebased branced, it would provide you a linear history. 
+
+###Getting difference introduced by new topic branch comparing from master
+* **git diff master...topic_branch**  
+Above command will give difference from your last commit in topic_branch with its common ancestor with master. So this will show changes caused by topic branch if you merge this with master branch   

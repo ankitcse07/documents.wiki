@@ -193,20 +193,20 @@ After many hit and trials and googling around, I came up with following solution
 
 Above command lists 1 more branch dev-br apart from master in upstream public repo. So create new branch dev_br in local repository and push the same in your central shared repository
 
-6.  Create all branches in upstream in local repo and push them in central shared repo
+   6.  Create all branches in upstream in local repo and push them in central shared repo
     git checkout -b dev_br  
     git push origin dev_br  
 
 Above step will make sure that we have all empty branches starting from same dummy tip. Now further the fetched data from public repository can be merged in corresponding branches 
 
-7. Merge upstream fetched branches in corresponding local branches and push into central private shared repo:  
-   git checkout master  
-   git merge upstream/master master   
-   git push origin master  
+   7. Merge upstream fetched branches in corresponding local branches and push into central private shared repo:  
+      git checkout master  
+      git merge upstream/master master   
+      git push origin master  
 
-   git checkout dev_br  
-   git merge upstream/dev_br dev_br  
-   git push origin dev_br  
+      git checkout dev_br  
+      git merge upstream/dev_br dev_br  
+      git push origin dev_br  
 
 Now your central shared private repository is ready with all history intact of public repository and anyone user group can push into this repository. Although task is length but non-hacky. 
 

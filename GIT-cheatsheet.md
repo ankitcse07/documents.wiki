@@ -139,3 +139,23 @@ Rebasing keeps the merge history intact. If you examine log of rebased branced, 
 ###Getting difference introduced by new topic branch comparing from master
 * **git diff master...topic_branch**  
 Above command will give difference from your last commit in topic_branch with its common ancestor with master. So this will show changes caused by topic branch if you merge this with master branch   
+
+##Setting up Central Shared Repository Workflow  
+Recently I faced a issue of creating a shared central repository which is cloned from a open source project. Following are the some problems faced by me and I am pretty sure this workflow is quite common. After lots of googling around I finally found solutions to these problems:  
+
+* As we want to setup shared repository so it should be bare repository. Creating bare repository for new projects is quite simple and can be done by following set of commands command  
+           ** mkdir project**   
+           ** git init --bare --shared=group**   
+Last command will create a bare repository providing group permissions to commit. Above command will appropriately create internal git directories with appropriate write definitions. 
+Problem that I faced is as I cloned from public repository so I already have pre-existing project tracked by git. Converting this to bare is simple as we can simply give --bare options while cloning, however setting up this as shared repository is difficult as then we have to worry about permissions associated with each directory. You can google around and will find solutions which try to change permissions of individual directories explicitly but I don't find this as clean solution:
+   ** Bad solution **  
+           **git clone --bare git://github.com/username/example.git**
+           **chgrp -R foo example    # set the group**  
+           **chmod -R g+rw example   # allow the group to read/write**  
+           **chmod g+s `find repodir -type d`  # new files get group id of directory**  
+           **git config core.sharedRepository true
+
+Above solution will work but involving playing around with permissions with each directory. 
+
+
+As this is an pre-exiting repository should be bare, otherwise non-bare repository would be unstable. Secondly I have a requirement that this repository would be completely private without pushing anything into public open-source project, however I want commits done in upstream public repository to be merged in our central private repository. 

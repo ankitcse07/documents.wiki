@@ -148,14 +148,72 @@ Recently I faced a issue of creating a shared central repository which is cloned
            **git init --bare --shared=group**   
 Last command will create a bare repository providing group permissions to commit. Above command will appropriately create internal git directories with appropriate write definitions. 
 Problem that I faced is as I cloned from public repository so I already have pre-existing project tracked by git. Converting this to bare is simple as we can simply give --bare options while cloning, however setting up this as shared repository is difficult as then we have to worry about permissions associated with each directory. You can google around and will find solutions which try to change permissions of individual directories explicitly but I don't find this as clean solution:  
-    +**Bad solution**  
-        ++git clone **--bare** git://github.com/username/example.git  
-        ++chgrp -R foo example    **# set the group**  
-        ++chmod -R g+rw example   **# allow the group to read/write**  
-        ++chmod g+s \`find repodir -type d\`  **# new files get group id of directory**  
-        ++git config core.sharedRepository true   
+    + **Bad solution**  
+         git clone **--bare** git://github.com/username/example.git  
+         chgrp -R foo example    **# set the group**  
+         chmod -R g+rw example   **# allow the group to read/write**  
+         chmod g+s \`find repodir -type d\`  **# new files get group id of directory**  
+         cd example; git config core.sharedRepository true   
 
-Above solution will work but involving playing around with permissions with each directory. 
+Above solution will work but involves playing around with permissions with each directory. Another solution although still bad is to set **umask 2** prior to cloning bare repository  
+   + **Still Not a good solution** 
+       umask 2
+       git clone --bare git://github.com/username/example.git
+       cd example; git config core.sharedRepository true
 
+Above solution will also work but still user is trying to mess with default umask settings. 
 
-As this is an pre-exiting repository should be bare, otherwise non-bare repository would be unstable. Secondly I have a requirement that this repository would be completely private without pushing anything into public open-source project, however I want commits done in upstream public repository to be merged in our central private repository. 
+**Best solution**  
+After many hit and trials and googling around, I came up with following solution to setup shared central repository without need to tweak directory permissions and still maintaining the git history:   
+   *  Create a bare empty shared repository   
+      **mkdir example.git; cd example.git**    
+      **git init --bare --shared=group**    
+
+   *  Clone the same empty repository somewhere else  
+      **mkdir fetch_pubrepo; cd fetch_pubrepo**    
+      **git clone <path to>/example.git**     
+      
+   *  Commit and push a dummy file to create root of the tree   
+      **cd example**    
+      **git add description  #Create dummy description file**  
+      **git commit -m "Initial commit for repository"**  
+      **git push origin master**   
+
+   *  Add upstream remote url for public repository in local repo and fetch public data 
+      **git remote add upstream git://github.com/username/example.git**   
+      **git fetch upstream**   
+
+   *  Determine all branches in remote public repository   
+      + git branch -a   
+          \* master  
+          remotes/origin/HEAD ->origin/master  
+          remotes/origin/master  
+          remotes/upstream/master  
+          remotes/upstream/dev_br  
+
+Above command lists 1 more branch dev-br apart from master in upstream public repo. So create new branch dev_br in local repository and push the same in your central shared repository
+
+*  Create all branches in upstream in local repo and push them in central shared repo
+    git checkout -b dev_br
+    git push origin dev_br
+
+Above step will make sure that we have all empty branches starting from same dummy tip. Now further the fetched data from public repository can be merged in corresponding branches 
+
+* Merge upstream fetched branches in corresponding local branches and push into central private shared repo:  
+   git checkout master  
+   git merge upstream/master master   
+   git push origin master  
+
+   git checkout dev_br  
+   git merge upstream/dev_br dev_br  
+   git push origin dev_br  
+
+Now your central shared private repository is ready with all history intact of public repository and anyone user group can push into this repository. Although task is length but non-hacky. 
+
+###Setting default branch in central repository
+Assume that you don't want people to work in master branch but explicitly created **rel_br** for people to work. Now when anyone will clone above repository master branch by default will be checked out. If you want **rel_br** to be checked out by default, you can do the same by following command in bare central repo:
+
+   
+      
+
+     

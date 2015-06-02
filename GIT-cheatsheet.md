@@ -210,7 +210,7 @@ After many hit and trials and googling around, I came up with following solution
       git merge upstream/dev_br dev_br  
       git push origin dev_br  
 
-Now your central shared private repository is ready with all history intact of public repository and anyone user group can push into this repository. Although task is length but non-hacky. 
+Now your central shared private repository is ready with all history intact of public repository and anyone belonging to user group can push into this repository. Although task is length but non-hacky. 
 
 ###Setting default branch in central repository
 Assume that you don't want people to work in master branch but explicitly created **rel_br** for people to work. Now when anyone will clone above repository master branch by default will be checked out. If you want **rel_br** to be checked out by default, you can do the same by following command in bare central repo:

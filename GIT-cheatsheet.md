@@ -141,14 +141,14 @@ Rebasing keeps the merge history intact. If you examine log of rebased branced, 
 Above command will give difference from your last commit in topic_branch with its common ancestor with master. So this will show changes caused by topic branch if you merge this with master branch   
 
 ##Setting up Central Shared Repository Workflow  
-Recently I faced a issue of creating a shared central repository which is cloned from a open source project. Following are the some problems faced by me and I am pretty sure this workflow is quite common. After lots of googling around I finally found solutions to these problems:  
+Recently I faced a issue of creating a shared central repository which is cloned from a open source project. Following are the some problems faced by me and I am pretty sure this workflow is quite common. After lots of googling around I finally found solutions to these problems 
 
-* As we want to setup shared repository so it should be bare repository. Creating bare repository for new projects is quite simple and can be done by following set of commands command  
+As we want to setup shared repository so it should be bare repository. Creating bare repository for new projects is quite simple and can be done by following set of commands command  
            **mkdir project**   
            **git init --bare --shared=group**   
 Last command will create a bare repository providing group permissions to commit. Above command will appropriately create internal git directories with appropriate write definitions. 
 Problem that I faced is as I cloned from public repository so I already have pre-existing project tracked by git. Converting this to bare is simple as we can simply give --bare options while cloning, however setting up this as shared repository is difficult as then we have to worry about permissions associated with each directory. You can google around and will find solutions which try to change permissions of individual directories explicitly but I don't find this as clean solution:  
-    + **Bad solution**  
++ **Bad solution**  
          git clone **--bare** git://github.com/username/example.git  
          chgrp -R foo example    **# set the group**  
          chmod -R g+rw example   **# allow the group to read/write**  
@@ -156,35 +156,35 @@ Problem that I faced is as I cloned from public repository so I already have pre
          cd example; git config core.sharedRepository true   
 
 Above solution will work but involves playing around with permissions with each directory. Another solution although still bad is to set **umask 2** prior to cloning bare repository  
-   + **Still Not a good solution** 
-       umask 2
-       git clone --bare git://github.com/username/example.git
-       cd example; git config core.sharedRepository true
+   + **Still Not a good solution**   
+       umask 2  
+       git clone --bare git://github.com/username/example.git  
+       cd example; git config core.sharedRepository true  
 
 Above solution will also work but still user is trying to mess with default umask settings. 
 
 **Best solution**  
 After many hit and trials and googling around, I came up with following solution to setup shared central repository without need to tweak directory permissions and still maintaining the git history:   
-   *  Create a bare empty shared repository   
-      **mkdir example.git; cd example.git**    
-      **git init --bare --shared=group**    
+   1. Create a bare empty shared repository   
+       **mkdir example.git; cd example.git**    
+       **git init --bare --shared=group**    
 
-   *  Clone the same empty repository somewhere else  
-      **mkdir fetch_pubrepo; cd fetch_pubrepo**    
-      **git clone <path to>/example.git**     
+   2.  Clone the same empty repository somewhere else  
+       **mkdir fetch_pubrepo; cd fetch_pubrepo**    
+       **git clone <path to>/example.git**     
       
-   *  Commit and push a dummy file to create root of the tree   
-      **cd example**    
-      **git add description  #Create dummy description file**  
-      **git commit -m "Initial commit for repository"**  
-      **git push origin master**   
+   3.  Commit and push a dummy file to create root of the tree   
+       **cd example**    
+       **git add description  #Create dummy description file**  
+       **git commit -m "Initial commit for repository"**  
+       **git push origin master**   
 
-   *  Add upstream remote url for public repository in local repo and fetch public data 
-      **git remote add upstream git://github.com/username/example.git**   
-      **git fetch upstream**   
+   4.  Add upstream remote url for public repository in local repo and fetch public data 
+       **git remote add upstream git://github.com/username/example.git**   
+       **git fetch upstream**   
 
-   *  Determine all branches in remote public repository   
-      + git branch -a   
+   5.  Determine all branches in remote public repository   
+       + git branch -a   
           \* master  
           remotes/origin/HEAD ->origin/master  
           remotes/origin/master  
@@ -193,13 +193,13 @@ After many hit and trials and googling around, I came up with following solution
 
 Above command lists 1 more branch dev-br apart from master in upstream public repo. So create new branch dev_br in local repository and push the same in your central shared repository
 
-*  Create all branches in upstream in local repo and push them in central shared repo
-    git checkout -b dev_br
-    git push origin dev_br
+6.  Create all branches in upstream in local repo and push them in central shared repo
+    git checkout -b dev_br  
+    git push origin dev_br  
 
 Above step will make sure that we have all empty branches starting from same dummy tip. Now further the fetched data from public repository can be merged in corresponding branches 
 
-* Merge upstream fetched branches in corresponding local branches and push into central private shared repo:  
+7. Merge upstream fetched branches in corresponding local branches and push into central private shared repo:  
    git checkout master  
    git merge upstream/master master   
    git push origin master  

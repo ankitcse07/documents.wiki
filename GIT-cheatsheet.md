@@ -214,6 +214,9 @@ Now your central shared private repository is ready with all history intact of p
 
 ###Setting default branch in central repository
 Assume that you don't want people to work in master branch but explicitly created **rel_br** for people to work. Now when anyone will clone above repository master branch by default will be checked out. If you want **rel_br** to be checked out by default, you can do the same by following command in bare central repo:
+     **git symbolic-ref HEAD refs/head/rel_br** 
+
+Above command will change the HEAD pointer to rel_br in bare repository itself and now when any user clones this repository, rel_br will be checkout by default
 
    
       
